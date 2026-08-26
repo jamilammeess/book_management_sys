@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "163483614472",
+    "project_id": "government-56c93",
+    "storage_bucket": "government-56c93.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:163483614472:android:d5fbb153d7854a38e940bd",
+        "android_client_info": {
+          "package_name": "com.jamil.government_complaints"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABgQ5KjvSnNw0c9PExqrOx5YmQ4uIqsH0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

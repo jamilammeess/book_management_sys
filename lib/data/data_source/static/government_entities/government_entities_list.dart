@@ -1,0 +1,57 @@
+import '../../../data_model/government_entities/Government_entities.dart';
+
+List<GovernmentEntities> GovernmentEntitiesList = [
+  GovernmentEntities(governmentName: 'إدارة الأمن العام', governmentLogo: ''),
+  GovernmentEntities(
+    governmentName: 'الأحوال المدنية والجوازات',
+    governmentLogo: '',
+  ),
+  GovernmentEntities(governmentName: 'إدارة المرور', governmentLogo: ''),
+  GovernmentEntities(
+    governmentName: 'إدارة الشكاوى والرقابة',
+    governmentLogo: '',
+  ),
+  GovernmentEntities(governmentName: 'شؤون المغتربين', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'القنصليات والسفارات', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'لعلاقات الدولية', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'وزارة التربية', governmentLogo: ''),
+  GovernmentEntities(
+    governmentName: 'وزارة التعليم العالي',
+    governmentLogo: '',
+  ),
+  GovernmentEntities(governmentName: 'شؤون الجاليات', governmentLogo: ''),
+  GovernmentEntities(
+    governmentName: 'شؤون الأفراد العسكريين',
+    governmentLogo: '',
+  ),
+  GovernmentEntities(governmentName: 'التجنيد والاحتياط', governmentLogo: ''),
+  GovernmentEntities(
+    governmentName: 'شؤون المتقاعدين العسكريين',
+    governmentLogo: '',
+  ),
+  GovernmentEntities(governmentName: 'خدمة العلم', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'المحاكم', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'الكاتب بالعدل', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'السجل العقاري', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'دوائر التنفيذ', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'الضرائب والرسوم', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'الجمارك', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'لخزينة العامة', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'شؤون الموظفين', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'السجل التجاري', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'الرقابة التجارية', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'المواصفات والمقاييس', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'شؤون الشركات', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'حماية المستهلك', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'الشكاوى التجارية', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'الرقابة على الأسواق', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'مكافحة الاحتكا', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'شؤون المدارس', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'شؤون المعلمين', governmentLogo: ''),
+  GovernmentEntities(governmentName: 'المناهج التربوية', governmentLogo: ''),
+  GovernmentEntities(
+    governmentName: 'وحدة الشكاوى والمخالفات',
+    governmentLogo: '',
+  ),
+  GovernmentEntities(governmentName: 'شؤون الجامعات', governmentLogo: ''),
+];

@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:government_complaints/core/constant/app_routs.dart';
-import 'package:government_complaints/view/screen/complaints/add_complaints.dart';
-
-import '../../view/screen/home/home_main.dart';
-import '../../view/screen/profile/profile.dart';
+import '../../view/screen/borrower/borrower_home.dart';
+import '../../view/screen/borrower/browse_books.dart';
+import '../../view/screen/borrower/active_borrowing_requests.dart';
+import '../../view/screen/borrower/borrower_profile.dart';
 
 abstract class HomeController extends GetxController {
   goToPage(int index);
 
   goToAddComplaints();
-
-  goToShowComplaints();
-
-  goToNotesPage();
 
   goToHomepage();
 
@@ -21,7 +17,7 @@ abstract class HomeController extends GetxController {
 }
 
 class HomeControllerImp extends HomeController {
-  int currentIndex = 1; // الصفحة الرئيسية كبداية
+  int currentIndex = 0;
 
   @override
   goToPage(index) {
@@ -31,35 +27,21 @@ class HomeControllerImp extends HomeController {
 
   // صفحات التطبيق، كل صفحة تأخذ scaffoldKey
   List<Widget Function(GlobalKey<ScaffoldState>)> pages = [
-    (key) => const ProfilePage(),
-    (key) => HomeMainContentPage(key),
-    (key) => const AddComplaints(),
+    (key) => const BorrowerHome(),
+    (key) => const BrowseBooks(),
+    (key) => const ActiveBorrowingRequests(),
+    (key) => const BorrowerProfile(),
   ];
 
   @override
   goToAddComplaints() {
-    currentIndex = 2;
+    Get.toNamed(AppRouts.borrowingRequest);
     update();
-  }
-
-  goToProfile() {
-    currentIndex = 0;
-    update();
-  }
-
-  @override
-  goToNotesPage() {
-    Get.toNamed(AppRouts.notesPage);
-  }
-
-  @override
-  goToShowComplaints() {
-    Get.toNamed(AppRouts.showComplaints);
   }
 
   @override
   goToHomepage() {
-    currentIndex = 1;
+    currentIndex = 0;
     update();
   }
 

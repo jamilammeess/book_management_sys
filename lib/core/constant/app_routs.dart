@@ -13,19 +13,20 @@ class AppRouts {
   static const String homePageScreen = "/homePageScreen";
 
   //-----------------------------profile-------------------
-  //---------------------------------------------complaints---------------
-  static const String addComplaints = "/add_complaints";
-  static const String showComplaints = "/show_complaints";
-  static const String editeComplaints = "/edit_complaints";
-
   //****************************************************notification
   static const String notificationPage = "/notification_page";
   static const String notificationPagInner = "/notificationInner_page";
 
-  //---------------------------------------------notes page
-  static const String notesPage = "/notes_page";
-
   //---------------------------------------------settings---------------
   static const String settings = "/settings_screen";
   static const String statisticSettingsScreen = "/statistic_settings_screen";
+
+  // Borrower-only routes
+  static const String browseBooks = "/browse_books";
+  static const String bookDetails = "/book_details";
+  static const String favorites = "/favorites";
+  static const String borrowingRequest = "/borrowing_request";
+  static const String activeBorrowingRequests = "/active_borrowing_requests";
+  static const String borrowingHistory = "/borrowing_history";
+  static const String borrowerProfile = "/borrower_profile";
 }

@@ -6,7 +6,7 @@ import 'package:otp_text_field/style.dart';
 
 import '../../../controller/auth_controller/onboardin_screen_controller.dart';
 import '../../../controller/auth_controller/verify_register_controller.dart';
-import '../../../core/constant/app_color.dart';
+import '../../../core/constant/library_theme.dart';
 
 class VerifyRegister extends StatefulWidget {
   @override
@@ -25,7 +25,7 @@ class _VerifyRegisterState extends State<VerifyRegister> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.backGroundColor,
+      backgroundColor: LibraryTheme.cream,
       body: Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -41,7 +41,7 @@ class _VerifyRegisterState extends State<VerifyRegister> {
                     width: 30,
                     height: 6,
                     decoration: BoxDecoration(
-                      color: AppColor.chosenButten,
+                      color: LibraryTheme.border,
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
@@ -50,7 +50,7 @@ class _VerifyRegisterState extends State<VerifyRegister> {
                   Text(
                     "Pin Code".tr,
                     style: TextStyle(
-                      color: AppColor.chosenText,
+                      color: LibraryTheme.navy,
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                     ),
@@ -61,7 +61,7 @@ class _VerifyRegisterState extends State<VerifyRegister> {
                     child: Text(
                       'Enter the code that you received in your email.'.tr,
                       style: TextStyle(
-                        color: AppColor.white,
+                        color: LibraryTheme.ink,
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -75,7 +75,7 @@ class _VerifyRegisterState extends State<VerifyRegister> {
                       child: Text(
                         'Enter Code'.tr,
                         style: TextStyle(
-                          color: AppColor.chosenText,
+                          color: LibraryTheme.navy,
                           fontSize: 19,
                           fontWeight: FontWeight.w600,
                         ),
@@ -94,13 +94,13 @@ class _VerifyRegisterState extends State<VerifyRegister> {
                         fieldWidth: 50,
                         fieldStyle: FieldStyle.box,
                         otpFieldStyle: OtpFieldStyle(
-                          borderColor: AppColor.white,
-                          backgroundColor: AppColor.white,
+                          borderColor: LibraryTheme.border,
+                          backgroundColor: LibraryTheme.surface,
                         ),
                         outlineBorderRadius: 20,
                         style: const TextStyle(
                           fontSize: 20,
-                          color: AppColor.chosenButten,
+                          color: LibraryTheme.navy,
                         ),
                         onChanged: (pin) {
                           print("Changed: " + pin);

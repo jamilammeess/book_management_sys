@@ -7,7 +7,7 @@ class CostemLogin extends StatelessWidget {
   final String text;
   final void Function()? onPressed;
   const CostemLogin({Key? key, required this.text, required this.onPressed})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -5,7 +5,8 @@ ValidInput(String val, int min, int max, String type) {
     if (!GetUtils.isEmail(val)) {
       return "not valid input";
     }
-  } if (type == "phone") {
+  }
+  if (type == "phone") {
     if (!GetUtils.isPhoneNumber(val)) {
       return "not valid input";
     }

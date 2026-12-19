@@ -4,7 +4,7 @@ class LoginLabelText extends StatelessWidget {
   final String text;
   final Color color;
   const LoginLabelText({Key? key, required this.text, required this.color})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,10 @@ class LoginLabelText extends StatelessWidget {
         child: Text(
           text,
           style: TextStyle(
-              fontWeight: FontWeight.bold, fontSize: 32, color: color),
+            fontWeight: FontWeight.bold,
+            fontSize: 32,
+            color: color,
+          ),
         ),
       ),
     );

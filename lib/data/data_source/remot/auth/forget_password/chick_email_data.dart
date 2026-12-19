@@ -4,9 +4,7 @@ import '../../../../../links.dart';
 class ForgetPasswordData {
   Crud crud;
   ForgetPasswordData(this.crud);
-  postCheckEmailData(
-    String identifier,
-  ) async {
+  postCheckEmailData(String identifier) async {
     print(identifier);
     var response = await crud.postData1(AppLink.checkEmail, {
       "identifier": identifier,

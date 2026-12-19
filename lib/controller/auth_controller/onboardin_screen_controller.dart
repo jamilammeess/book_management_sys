@@ -29,15 +29,21 @@ class OnboardingScreenControllerImp extends OnboardingScreenController {
   @override
   pagePlusOne() {
     currentPage++;
-    pageController.animateToPage(currentPage,
-        duration: const Duration(milliseconds: 900), curve: Curves.easeInOut);
+    pageController.animateToPage(
+      currentPage,
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
   goToRegister() {
     currentPage++;
-    pageController.animateToPage(currentPage,
-        duration: const Duration(milliseconds: 900), curve: Curves.easeInOut);
+    pageController.animateToPage(
+      currentPage,
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override

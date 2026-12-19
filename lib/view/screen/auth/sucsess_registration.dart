@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../core/constant/app_color.dart';
+import '../../../core/constant/library_theme.dart';
 import '../../widget/auth/costem_login_butten.dart';
 
 class SucsessRegistration extends StatelessWidget {
@@ -11,7 +11,7 @@ class SucsessRegistration extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: AppColor.backGroundColor,
+        backgroundColor: LibraryTheme.cream,
         body: Center(
           child: Column(
             children: [
@@ -20,7 +20,7 @@ class SucsessRegistration extends StatelessWidget {
                 width: 30,
                 height: 6,
                 decoration: BoxDecoration(
-                  color: AppColor.chosenButten,
+                  color: LibraryTheme.blue,
                   borderRadius: BorderRadius.circular(20),
                 ),
               ),
@@ -30,7 +30,7 @@ class SucsessRegistration extends StatelessWidget {
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 40,
-                  color: AppColor.chosenText,
+                  color: LibraryTheme.navy,
                 ),
               ),
               const SizedBox(height: 60),

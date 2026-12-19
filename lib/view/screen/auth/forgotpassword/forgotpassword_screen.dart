@@ -4,7 +4,7 @@ import 'package:government_complaints/view/widget/auth/custem_textformfiled.dart
 import 'package:lottie/lottie.dart';
 
 import '../../../../controller/auth_controller/forget_password_controller/forget_password_controller.dart';
-import '../../../../core/constant/app_color.dart';
+import '../../../../core/constant/library_theme.dart';
 import '../../../../core/constant/app_images.dart';
 import '../../../../core/function/validatore.dart';
 
@@ -16,7 +16,7 @@ class ForgotPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.backGroundColor2,
+      backgroundColor: LibraryTheme.cream,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
@@ -35,13 +35,13 @@ class ForgotPasswordScreen extends StatelessWidget {
           padding: EdgeInsets.only(top: 24),
           child: Text(
             'Forgot password'.tr,
-            style: TextStyle(color: AppColor.backGroundColor),
+            style: const TextStyle(color: LibraryTheme.navy),
           ),
         ),
         centerTitle: true,
-        backgroundColor: AppColor.backGroundColor2,
+        backgroundColor: LibraryTheme.cream,
         titleTextStyle: const TextStyle(
-          color: AppColor.chosenText,
+          color: LibraryTheme.navy,
           fontSize: 25,
           fontWeight: FontWeight.bold,
         ),
@@ -59,7 +59,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               'Please Enter Tour Email Address To \n       Receive a Verification Code'
                   .tr,
               style: TextStyle(
-                color: AppColor.chosenButten,
+                color: LibraryTheme.blue,
                 fontSize: 17,
                 fontWeight: FontWeight.w500,
               ),
@@ -70,7 +70,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               width: double.infinity,
               //color: Colors.white,
               decoration: BoxDecoration(
-                color: AppColor.backGroundColor,
+                color: LibraryTheme.navy,
                 borderRadius: BorderRadius.circular(25),
               ),
               child: Column(
@@ -82,7 +82,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                     child: Text(
                       'Enter your email address'.tr,
                       style: TextStyle(
-                        color: AppColor.chosenText,
+                        color: LibraryTheme.navy,
                         fontSize: 19,
                         fontWeight: FontWeight.w600,
                       ),
@@ -120,7 +120,7 @@ class ForgotPasswordScreen extends StatelessWidget {
 
                       //margin: EdgeInsets.symmetric(horizontal: 120),
                       decoration: BoxDecoration(
-                        color: AppColor.chosenButten,
+                        color: LibraryTheme.blue,
                         borderRadius: BorderRadius.circular(15),
                       ),
                       //width: double.infinity,

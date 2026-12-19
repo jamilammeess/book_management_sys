@@ -5,7 +5,10 @@ class ChangePasswordData {
   Crud crud;
   ChangePasswordData(this.crud);
   postChangePAsswordData(
-      String identifier, String password, String confirmPassword) async {
+    String identifier,
+    String password,
+    String confirmPassword,
+  ) async {
     print(identifier);
     print(password);
     var response = await crud.postData1(AppLink.changePassword, {

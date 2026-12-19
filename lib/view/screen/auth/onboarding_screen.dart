@@ -7,7 +7,7 @@ import 'package:government_complaints/view/screen/auth/sucsess_registration.dart
 import 'package:government_complaints/view/screen/auth/verify_registe_screen.dart';
 
 import '../../../controller/auth_controller/onboardin_screen_controller.dart';
-import '../../../core/constant/app_color.dart';
+import '../../../core/constant/library_theme.dart';
 import '../../../core/constant/app_images.dart';
 import '../../../core/function/alert_exit-app.dart';
 import 'login.dart';
@@ -20,8 +20,9 @@ class OnBoardingScreen extends StatefulWidget {
 }
 
 class _OnBoardingScreenState extends State<OnBoardingScreen> {
-  OnboardingScreenControllerImp controller =
-      Get.put((OnboardingScreenControllerImp()));
+  OnboardingScreenControllerImp controller = Get.put(
+    (OnboardingScreenControllerImp()),
+  );
   void showRegister() {
     showModalBottomSheet(
       context: context,
@@ -97,7 +98,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF1DED3),
+      backgroundColor: LibraryTheme.cream,
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 15),
         child: SingleChildScrollView(
@@ -106,37 +107,34 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  "CitizenApp",
-                  style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
+                Text(
+                  "Library".tr,
+                  style: const TextStyle(
+                    color: LibraryTheme.navy,
+                    fontSize: 36,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                const SizedBox(
-                  height: 50,
-                ),
+                const SizedBox(height: 50),
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.only(top: 30),
                   width: imageWidth,
                   height: imageHeight,
                   decoration: const BoxDecoration(
-                      borderRadius:
-                          BorderRadius.only(bottomLeft: Radius.circular(60))),
-                  child: Image.asset(
-                    AppImage.logoLogin,
-                    fit: BoxFit.fill,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(60),
+                    ),
                   ),
+                  child: Image.asset(AppImage.logoLogin, fit: BoxFit.fill),
                 ),
-                SizedBox(
-                  height: 30,
-                ),
-                const Padding(
+                SizedBox(height: 30),
+                Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
                   child: Text(
-                    'An online platform that allows citizens to easily and transparently lodge and followed up on government complains.',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 17,
-                    ),
+                    'Discover books, request borrowing, and follow your return dates in one place.'
+                        .tr,
+                    style: TextStyle(color: LibraryTheme.ink, fontSize: 17),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -145,23 +143,23 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        setState(
-                          () {
-                            showRegister();
-                            setState(() {
-                              imageHeight = 200;
-                              imageWidth = 200;
-                            });
-                          },
-                        );
+                        setState(() {
+                          showRegister();
+                          setState(() {
+                            imageHeight = 200;
+                            imageWidth = 200;
+                          });
+                        });
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 10),
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFC67C4E),
+                          color: LibraryTheme.navy,
                           borderRadius: BorderRadius.circular(50),
-                          border: Border.all(color: const Color(0xffb97f60)),
+                          border: Border.all(color: LibraryTheme.navy),
                         ),
                         child: const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 30),
@@ -175,25 +173,23 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     const SizedBox(width: 16),
                     GestureDetector(
                       onTap: () {
-                        setState(
-                          () {
-                            showLogin();
-                            setState(
-                              () {
-                                setState(() {
-                                  imageHeight = 200;
-                                  imageWidth = 200;
-                                });
-                              },
-                            );
-                          },
-                        );
+                        setState(() {
+                          showLogin();
+                          setState(() {
+                            setState(() {
+                              imageHeight = 200;
+                              imageWidth = 200;
+                            });
+                          });
+                        });
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 10),
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFC67C4E),
+                          color: LibraryTheme.blue,
                           borderRadius: BorderRadius.circular(50),
                         ),
                         child: const Padding(

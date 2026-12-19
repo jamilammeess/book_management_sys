@@ -6,7 +6,7 @@ import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
 
 import '../../../../controller/auth_controller/forget_password_controller/veryfi_rest_password_controller.dart';
-import '../../../../core/constant/app_color.dart';
+import '../../../../core/constant/library_theme.dart';
 import '../../../../core/constant/app_images.dart';
 
 class VerifyYourEmailScreen extends StatefulWidget {
@@ -23,7 +23,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.backGroundColor2,
+      backgroundColor: LibraryTheme.cream,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
@@ -33,7 +33,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
             padding: EdgeInsets.only(top: 24),
             child: Icon(
               Icons.arrow_back_ios_new,
-              color: AppColor.backGroundColor,
+              color: LibraryTheme.navy,
               size: 20,
             ),
           ),
@@ -42,13 +42,13 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
           padding: EdgeInsets.only(top: 24),
           child: Text(
             'Verify Your Email'.tr,
-            style: TextStyle(color: AppColor.backGroundColor),
+            style: const TextStyle(color: LibraryTheme.navy),
           ),
         ),
         centerTitle: true,
-        backgroundColor: AppColor.backGroundColor2,
+        backgroundColor: LibraryTheme.cream,
         titleTextStyle: const TextStyle(
-          color: AppColor.chosenText,
+          color: LibraryTheme.navy,
           fontSize: 25,
           fontWeight: FontWeight.bold,
         ),
@@ -71,7 +71,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
                 'Please Enter The Six Digit Code \n           Sent To Your Email.'
                     .tr,
                 style: TextStyle(
-                  color: AppColor.chosenButten,
+                  color: LibraryTheme.blue,
                   fontSize: 17,
                   fontWeight: FontWeight.w500,
                 ),
@@ -82,7 +82,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
                 width: double.infinity,
                 //color: Colors.white,
                 decoration: BoxDecoration(
-                  color: AppColor.backGroundColor,
+                  color: LibraryTheme.navy,
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Column(
@@ -94,7 +94,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
                       child: Text(
                         'Enter Code'.tr,
                         style: TextStyle(
-                          color: AppColor.chosenText,
+                          color: LibraryTheme.navy,
                           fontSize: 19,
                           fontWeight: FontWeight.w600,
                         ),
@@ -112,13 +112,13 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
                           fieldWidth: 50,
                           fieldStyle: FieldStyle.box,
                           otpFieldStyle: OtpFieldStyle(
-                            borderColor: AppColor.white,
-                            backgroundColor: AppColor.white,
+                            borderColor: LibraryTheme.border,
+                            backgroundColor: LibraryTheme.surface,
                           ),
                           outlineBorderRadius: 20,
                           style: const TextStyle(
                             fontSize: 20,
-                            color: AppColor.chosenButten,
+                            color: LibraryTheme.navy,
                           ),
                           onChanged: (pin) {
                             print("Changed: " + pin);
@@ -143,7 +143,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
 
                         //margin: EdgeInsets.symmetric(horizontal: 120),
                         decoration: BoxDecoration(
-                          color: AppColor.chosenButten,
+                          color: LibraryTheme.navy,
                           borderRadius: BorderRadius.circular(15),
                         ),
                         //width: double.infinity,
@@ -152,7 +152,7 @@ class _VerifyYourEmailScreenState extends State<VerifyYourEmailScreen> {
                           child: Text(
                             'Verify'.tr,
                             style: TextStyle(
-                              color: AppColor.white,
+                              color: Colors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),

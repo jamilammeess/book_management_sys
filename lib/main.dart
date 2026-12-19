@@ -9,10 +9,10 @@ import 'package:government_complaints/core/loclization/changelocal.dart';
 
 import 'bindings/initialBindings.dart';
 import 'core/class/firebase_api.dart';
-import 'core/constant/app_color.dart';
 import 'core/loclization/transilation.dart';
 import 'core/services/services.dart';
 import 'core/services/theam_services.dart';
+import 'core/constant/library_theme.dart';
 import 'routs.dart';
 
 /// Top-level background handler
@@ -63,29 +63,15 @@ class MyApp extends StatelessWidget {
       supportedLocales: const [Locale("ar"), Locale("en")],
 
       fallbackLocale: const Locale("ar"),
-      theme: ThemeData(
-        brightness: Brightness.light,
-        primaryColor: AppColor.primaryLight,
-        scaffoldBackgroundColor: AppColor.backgroundLight,
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(color: AppColor.textLight),
-        ),
-      ),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        primaryColor: AppColor.primaryDark,
-        scaffoldBackgroundColor: AppColor.backgroundDark,
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(color: AppColor.textDark),
-        ),
-      ),
+      theme: LibraryTheme.light(),
+      darkTheme: LibraryTheme.dark(),
       themeMode: ThemeService().theme,
       // يتبع إعدادات الجهاز تلقائياً
       initialBinding: InitialBindings(),
       defaultTransition: Transition.fadeIn,
       transitionDuration: const Duration(milliseconds: 500),
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Library - Borrower',
       getPages: routs,
     );
   }

@@ -9,8 +9,10 @@ class verifyRegisterData {
     print("iam in postVerifyData");
     print(email);
     print(pin);
-    var response = await crud
-        .postData1(AppLink.veryfiCodeSignup, {"identifier": email, "otp": pin});
+    var response = await crud.postData1(AppLink.veryfiCodeSignup, {
+      "identifier": email,
+      "otp": pin,
+    });
     return response.fold((l) => l, (r) => r);
   }
 }

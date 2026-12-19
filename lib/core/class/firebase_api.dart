@@ -1,4 +1,3 @@
-
 import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -26,7 +25,7 @@ class FirebaseApi {
     if (message == null) {
       return;
     }
-    Get.toNamed(AppRouts.notificationPage,arguments: {'message' : message});
+    Get.toNamed(AppRouts.notificationPage, arguments: {'message': message});
   }
 
   Future<void> initPushNotNotification() async {

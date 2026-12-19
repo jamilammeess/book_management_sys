@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:government_complaints/core/loclization/changelocal.dart';
 
 import '../../../controller/home/home_controller.dart';
-import '../../../core/constant/app_color.dart';
+import '../../../core/constant/library_theme.dart';
 import '../../../core/services/theam_services.dart';
 
 class HomePage extends StatelessWidget {
-  HomePage({Key? key}) : super(key: key);
+  HomePage({super.key});
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  final HomeControllerImp controller = Get.put(HomeControllerImp());
-  final LocaleController controllerL = Get.put(LocaleController());
+  final HomeControllerImp controller = Get.find<HomeControllerImp>();
+  final LocaleController controllerL = Get.find<LocaleController>();
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +19,13 @@ class HomePage extends StatelessWidget {
     GetBuilder<HomeControllerImp>(
       builder: (controller) => Scaffold(
         key: scaffoldKey,
-        backgroundColor: AppColor.backGroundColor2,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         drawer: Drawer(
-          backgroundColor: AppColor.backGroundColor2,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           child: Column(
             children: [
               DrawerHeader(
-                decoration: BoxDecoration(color: AppColor.backGroundColor),
+                decoration: const BoxDecoration(color: LibraryTheme.navy),
                 child: Center(
                   child: Text(
                     "Main list".tr,
@@ -46,7 +45,7 @@ class HomePage extends StatelessWidget {
                 },
               ),
               ListTile(
-                leading: Icon(Icons.language, color: AppColor.chosenText),
+                leading: const Icon(Icons.language),
                 // أيقونة اللغة
                 title: Text(
                   Get.locale?.languageCode == "ar" ? "English" : "العربية",
@@ -64,53 +63,34 @@ class HomePage extends StatelessWidget {
           ),
         ),
         bottomNavigationBar: GetBuilder<HomeControllerImp>(
-          builder: (_) {
-            return GNav(
-              iconSize: 30,
-              textStyle: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: AppColor.white,
+          builder: (_) => NavigationBar(
+            height: 72,
+            selectedIndex: controller.currentIndex,
+            onDestinationSelected: controller.goToPage,
+            indicatorColor: LibraryTheme.blueLight,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(
+                  Icons.home_filled,
+                  color: LibraryTheme.navy,
+                ),
+                label: 'Home'.tr,
               ),
-              mainAxisAlignment: MainAxisAlignment.center,
-              gap: 10,
-
-              activeColor: Colors.white,
-
-              color: Colors.grey[600],
-              backgroundColor: Colors.grey.withOpacity(0.3),
-              tabBackgroundColor: AppColor.backGroundColor,
-              // لون الخلفية عند التفعيل
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              curve: Curves.easeInOut,
-              // حركة الانتقال
-              duration: const Duration(milliseconds: 400),
-              selectedIndex: controller.currentIndex,
-              onTabChange: (index) => controller.goToPage(index),
-              tabs: [
-                GButton(
-                  // padding: EdgeInsets.all(10),
-                  margin: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  icon: Icons.person,
-                  text: 'Profile'.tr,
-                  style: GnavStyle.google,
-                ),
-                GButton(
-                  margin: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  // padding: EdgeInsets.all(10),
-                  icon: Icons.home_filled,
-                  text: 'Home'.tr,
-                ),
-                GButton(
-                  // padding: EdgeInsets.all(10),
-                  margin: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  icon: Icons.list_alt,
-
-                  text: 'Complaints'.tr,
-                ),
-              ],
-            );
-          },
+              NavigationDestination(
+                icon: const Icon(Icons.search_rounded),
+                label: 'Browse'.tr,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.assignment_outlined),
+                label: 'My requests'.tr,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.person_outline_rounded),
+                label: 'Profile'.tr,
+              ),
+            ],
+          ),
         ),
         body: GetBuilder<HomeControllerImp>(
           builder: (_) =>

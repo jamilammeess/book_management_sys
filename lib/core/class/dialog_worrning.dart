@@ -16,33 +16,20 @@ void showCustomDialogWarning(String mesaage) {
       fontWeight: FontWeight.bold,
       color: Color(0xff66270e),
     ),
-    middleTextStyle: const TextStyle(
-      fontSize: 18,
-      color: Color(0xff967658),
-    ),
+    middleTextStyle: const TextStyle(fontSize: 18, color: Color(0xff967658)),
     content: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         // You can add an image or icon here
         // Image.asset('assets/images/warning_icon.png'),
-        Icon(
-          Icons.error_outline,
-          color: Colors.red,
-          size: 48,
-        ),
+        Icon(Icons.error_outline, color: Colors.red, size: 48),
 
         // Image.asset(
         //   'assets/gif/warningwithoutloop.gif',
         //   height: 100,
         // ),
         const SizedBox(height: 10),
-        Text(
-          mesaage,
-          style: TextStyle(
-            fontSize: 18,
-            color: Color(0xff967658),
-          ),
-        ),
+        Text(mesaage, style: TextStyle(fontSize: 18, color: Color(0xff967658))),
       ],
     ),
     textConfirm: "Try Again",

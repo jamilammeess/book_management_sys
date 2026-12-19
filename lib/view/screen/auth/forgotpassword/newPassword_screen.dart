@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../../../controller/auth_controller/forget_password_controller/rest_password_controller.dart';
-import '../../../../core/constant/app_color.dart';
+import '../../../../core/constant/library_theme.dart';
 import '../../../../core/constant/app_images.dart';
 import '../../../../core/function/validatore.dart';
 import '../../../widget/auth/custem_textformfiled.dart';
@@ -14,7 +14,7 @@ class NewPasswordScreenScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.backGroundColor2,
+      backgroundColor: LibraryTheme.cream,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
@@ -33,13 +33,13 @@ class NewPasswordScreenScreen extends StatelessWidget {
           padding: EdgeInsets.only(top: 24),
           child: Text(
             'Creat New Password'.tr,
-            style: TextStyle(color: AppColor.backGroundColor),
+            style: const TextStyle(color: LibraryTheme.navy),
           ),
         ),
         centerTitle: true,
-        backgroundColor: AppColor.backGroundColor2,
+        backgroundColor: LibraryTheme.cream,
         titleTextStyle: const TextStyle(
-          color: AppColor.chosenText,
+          color: LibraryTheme.navy,
           fontSize: 25,
           fontWeight: FontWeight.bold,
         ),
@@ -63,7 +63,7 @@ class NewPasswordScreenScreen extends StatelessWidget {
                 'Your New Password Must Be Diffrent \n     From Previously Used Password.'
                     .tr,
                 style: TextStyle(
-                  color: AppColor.chosenButten,
+                  color: LibraryTheme.blue,
                   fontSize: 17,
                   fontWeight: FontWeight.w500,
                 ),
@@ -74,7 +74,7 @@ class NewPasswordScreenScreen extends StatelessWidget {
                 width: double.infinity,
                 //color: Colors.white,
                 decoration: BoxDecoration(
-                  color: AppColor.backGroundColor,
+                  color: LibraryTheme.navy,
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Column(
@@ -86,7 +86,7 @@ class NewPasswordScreenScreen extends StatelessWidget {
                       child: Text(
                         'New Password'.tr,
                         style: TextStyle(
-                          color: AppColor.chosenText,
+                          color: LibraryTheme.navy,
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
                         ),
@@ -113,7 +113,7 @@ class NewPasswordScreenScreen extends StatelessWidget {
                       child: Text(
                         'Confirm Password'.tr,
                         style: TextStyle(
-                          color: AppColor.chosenText,
+                          color: LibraryTheme.navy,
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
                         ),
@@ -148,7 +148,7 @@ class NewPasswordScreenScreen extends StatelessWidget {
 
                         //margin: EdgeInsets.symmetric(horizontal: 120),
                         decoration: BoxDecoration(
-                          color: AppColor.chosenButten,
+                          color: LibraryTheme.navy,
                           borderRadius: BorderRadius.circular(15),
                         ),
                         //width: double.infinity,

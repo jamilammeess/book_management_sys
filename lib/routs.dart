@@ -1,26 +1,33 @@
 import 'package:get/get.dart';
+import 'package:government_complaints/bindings/borrower/borrower_bindings.dart';
 import 'package:government_complaints/view/screen/auth/forgotpassword/forgotpassword_screen.dart';
 import 'package:government_complaints/view/screen/auth/forgotpassword/newPassword_screen.dart';
 import 'package:government_complaints/view/screen/auth/forgotpassword/verifyEmail_screen.dart';
 import 'package:government_complaints/view/screen/auth/onboarding_screen.dart';
 import 'package:government_complaints/view/screen/auth/sucsess_registration.dart';
 import 'package:government_complaints/view/screen/auth/verify_registe_screen.dart';
-import 'package:government_complaints/view/screen/complaints/add_complaints.dart';
-import 'package:government_complaints/view/screen/complaints/edit_complaints.dart';
-import 'package:government_complaints/view/screen/complaints/show_complaints.dart';
 import 'package:government_complaints/view/screen/home/home.dart';
-import 'package:government_complaints/view/screen/notes/notes.dart';
-import 'package:government_complaints/view/screen/notification.dart';
-import 'package:government_complaints/view/widget/notification_page.dart';
 
 import 'core/constant/app_routs.dart';
 import 'core/middelware/my_middelware.dart';
+import 'view/screen/borrower/browse_books.dart';
+import 'view/screen/borrower/favorites.dart';
+import 'view/screen/borrower/borrowing_request.dart';
+import 'view/screen/borrower/active_borrowing_requests.dart';
+import 'view/screen/borrower/borrowing_history.dart';
+import 'view/screen/borrower/borrower_notifications.dart';
+import 'view/screen/borrower/borrower_profile.dart';
+import 'view/screen/borrower/book_details.dart';
 
 List<GetPage<dynamic>> routs = [
   GetPage(
     name: "/",
     page: () => const OnBoardingScreen(),
     middlewares: [MyMiddelware()],
+  ),
+  GetPage(
+    name: AppRouts.onboardingScreen,
+    page: () => const OnBoardingScreen(),
   ),
   GetPage(name: AppRouts.verifyRegister, page: () => VerifyRegister()),
   GetPage(
@@ -37,24 +44,57 @@ List<GetPage<dynamic>> routs = [
   ),
   GetPage(name: AppRouts.newPassword, page: () => NewPasswordScreenScreen()),
   // ///////////////////////////home_page////////////////////
-  GetPage(name: AppRouts.homePage, page: () => HomePage()),
-  GetPage(name: AppRouts.addComplaints, page: () => const AddComplaints()),
-  GetPage(name: AppRouts.editeComplaints, page: () => const EditeComplaints()),
   GetPage(
-    name: AppRouts.showComplaints,
-    page: () => const ShowComplaintsPage(),
+    name: AppRouts.homePage,
+    page: () => HomePage(),
+    binding: BorrowerHomeBinding(),
   ),
-  //------------------------------notification
+  GetPage(
+    name: AppRouts.browseBooks,
+    page: () => const BrowseBooks(),
+    binding: BrowseBooksBinding(),
+  ),
+  GetPage(
+    name: AppRouts.bookDetails,
+    page: () => const BookDetails(),
+    binding: BookDetailsBinding(),
+  ),
+  GetPage(
+    name: AppRouts.favorites,
+    page: () => const Favorites(),
+    binding: FavoritesBinding(),
+  ),
+  GetPage(
+    name: AppRouts.borrowingRequest,
+    page: () => const BorrowingRequest(),
+    binding: BorrowingRequestBinding(),
+  ),
+  GetPage(
+    name: AppRouts.activeBorrowingRequests,
+    page: () => const ActiveBorrowingRequests(),
+    binding: ActiveBorrowingRequestsBinding(),
+  ),
+  GetPage(
+    name: AppRouts.borrowingHistory,
+    page: () => const BorrowingHistory(),
+    binding: BorrowingHistoryBinding(),
+  ),
+  GetPage(
+    name: AppRouts.borrowerProfile,
+    page: () => const BorrowerProfile(),
+    binding: BorrowerProfileBinding(),
+  ),
   GetPage(
     name: AppRouts.notificationPage,
-    page: () => NotificationPage(message: Get.arguments['message'] ?? ""),
+    page: () => const BorrowerNotifications(),
+    binding: BorrowerNotificationsBinding(),
   ),
   GetPage(
     name: AppRouts.notificationPagInner,
-    page: () => const NotificationPageInner(),
+    page: () => const BorrowerNotifications(),
+    binding: BorrowerNotificationsBinding(),
   ),
   //-----------------------notes page
-  GetPage(name: AppRouts.notesPage, page: () => ComplaintsNotesPage()),
 
   // GetPage(
   //   name: AppRouts.homePage,

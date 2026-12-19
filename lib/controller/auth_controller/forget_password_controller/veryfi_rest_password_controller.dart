@@ -9,7 +9,6 @@ import '../../../core/constant/app_key.dart';
 import '../../../core/constant/app_routs.dart';
 import '../../../core/function/handiling_data.dart';
 import '../../../data/data_source/remot/auth/forget_password/verify_reset_password-data.dart';
-import '../../../data/data_source/remot/auth/verify_resgister_otp_data.dart';
 
 abstract class VerifyRestPasswordController extends GetxController {
   checkCode(String verifyCode);

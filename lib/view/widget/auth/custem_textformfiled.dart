@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constant/app_color.dart';
+import '../../../core/constant/library_theme.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
@@ -32,38 +32,23 @@ class CustomTextFormField extends StatelessWidget {
         controller: myController,
         obscureText: invisible,
         keyboardType: keyboardType,
-        cursorColor: AppColor.butten,
-        style: TextStyle(color: AppColor.white),
+        cursorColor: LibraryTheme.blue,
+        style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
         decoration: InputDecoration(
           floatingLabelBehavior: FloatingLabelBehavior.always,
-          contentPadding: EdgeInsets.symmetric(vertical: 5, horizontal: 30),
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: 16,
+            horizontal: 16,
+          ),
           errorStyle: const TextStyle(fontSize: 12),
-          // fillColor: AppColor.black,
-          suffixIcon: Icon(icon, color: AppColor.white),
-          label: Text(textForm),
-          labelStyle: TextStyle(
-            color: AppColor.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
+          prefixIcon: Icon(icon, color: LibraryTheme.blue),
+          labelText: textForm,
+          labelStyle: const TextStyle(
+            color: LibraryTheme.muted,
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
           ),
           hintText: hint,
-          hintStyle: TextStyle(color: AppColor.white),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide(
-              width: 10,
-              color: AppColor.white,
-              style: BorderStyle.solid,
-            ),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide(
-              width: 2,
-              color: AppColor.white,
-              style: BorderStyle.solid,
-            ),
-          ),
         ),
       ),
     );

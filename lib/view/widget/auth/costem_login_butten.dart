@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/constant/app_color.dart';
+// import '../../../core/constant/app_color.dart';
 
 class CostemLogin extends StatelessWidget {
   final String text;

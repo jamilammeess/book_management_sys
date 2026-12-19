@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:government_complaints/core/constant/app_key.dart';
 
-import '../../core/class/dialog_worrning.dart';
 import '../../core/class/statuse_request.dart';
 import '../../core/constant/app_routs.dart';
-import '../../core/function/TOKEN.dart';
-import '../../core/function/handiling_data.dart';
 import '../../core/services/services.dart';
 import '../../data/data_source/remot/auth/login.dart';
 
@@ -33,60 +30,61 @@ class LoginControllerImp extends LoginController {
 
   @override
   Future<void> login() async {
-    if (formState.currentState!.validate()) {
-      isLoading(true);
-      errMessage("");
-      statusRequest = StatusRequest.loading;
-      update();
-      var response = await loginData.postLoginData(
-        identifier.text,
-        password.text,
-        fcmToken.toString(),
-      );
-      statusRequest = handilingData(response);
-      if (StatusRequest.success == statusRequest) {
-        print('0000000000');
-        if (response["status"] == "success") {
-          print('iam in login ');
-          print('token ${response['user']['token']}');
-          await saveToken(response['user']['token']);
-          userData.addAll(response);
-          print('iam in LOGIN ');
-          if (userData.isNotEmpty) isLoading(false);
-          myServices.sharedprefranec.setString('step', '1');
-          myServices.sharedprefranec.setInt(
-            'user_id',
-            response['user']['citizen']['id'],
-          );
-          myServices.sharedprefranec.setString(
-            'national_number',
-            response['user']['citizen']['national_number'],
-          );
-          Get.offNamed(AppRouts.homePage);
-          // print('iam in login ');
-          Get.snackbar(
-            "Welcome",
-            "created acount successfully ",
-            backgroundColor: Colors.green,
-            colorText: Colors.white,
-            snackPosition: SnackPosition.TOP,
-            duration: Duration(seconds: 2),
-          );
-          print(
-            "======================== user id ================================>${userData['user']["citizen"]["id"]}",
-          );
-          print(
-            "======================== user id ================================>${userData['user']["citizen"]["national_number"]}",
-          );
-        }
-      } else {
-        isLoading(false);
-        statusRequest = StatusRequest.failure;
-        showCustomDialogWarning('email or password is not correct');
-      }
-      update();
-      isLoading(false);
-    }
+    Get.toNamed(AppRouts.homePage);
+    // if (formState.currentState!.validate()) {
+    //   isLoading(true);
+    //   errMessage("");
+    //   statusRequest = StatusRequest.loading;
+    //   update();
+    //   var response = await loginData.postLoginData(
+    //     identifier.text,
+    //     password.text,
+    //     fcmToken.toString(),
+    //   );
+    //   statusRequest = handilingData(response);
+    //   if (StatusRequest.success == statusRequest) {
+    //     print('0000000000');
+    //     if (response["status"] == "success") {
+    //       print('iam in login ');
+    //       print('token ${response['user']['token']}');
+    //       await saveToken(response['user']['token']);
+    //       userData.addAll(response);
+    //       print('iam in LOGIN ');
+    //       if (userData.isNotEmpty) isLoading(false);
+    //       myServices.sharedprefranec.setString('step', '1');
+    //       myServices.sharedprefranec.setInt(
+    //         'user_id',
+    //         response['user']['citizen']['id'],
+    //       );
+    //       myServices.sharedprefranec.setString(
+    //         'national_number',
+    //         response['user']['citizen']['national_number'],
+    //       );
+    //       Get.offNamed(AppRouts.homePage);
+    //       // print('iam in login ');
+    //       Get.snackbar(
+    //         "Welcome",
+    //         "created acount successfully ",
+    //         backgroundColor: Colors.green,
+    //         colorText: Colors.white,
+    //         snackPosition: SnackPosition.TOP,
+    //         duration: Duration(seconds: 2),
+    //       );
+    //       print(
+    //         "======================== user id ================================>${userData['user']["citizen"]["id"]}",
+    //       );
+    //       print(
+    //         "======================== user id ================================>${userData['user']["citizen"]["national_number"]}",
+    //       );
+    //     }
+    //   } else {
+    //     isLoading(false);
+    //     statusRequest = StatusRequest.failure;
+    //     showCustomDialogWarning('email or password is not correct');
+    //   }
+    //   update();
+    //   isLoading(false);
+    // }
   }
 
   @override
